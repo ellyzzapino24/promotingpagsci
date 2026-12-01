@@ -1,0 +1,1284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagadian City Science High School</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef7ff;
+    color: #173b69;
+    line-height: 1.6;
+}
+
+/* MUSIC PLAYER */
+.music-player {
+    background: #d8edff;
+    padding: 13px;
+    text-align: center;
+}
+
+.music-player h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: #124b85;
+}
+
+audio {
+    width: 90%;
+    max-width: 350px;
+}
+
+/* HEADER */
+header {
+    min-height: 290px;
+    background:
+        linear-gradient(rgba(5, 35, 80, .72), rgba(5, 35, 80, .75)),
+        url("pagsci.jpeg") center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LOGO */
+.logo-container {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    background: transparent;
+    border: 3px solid white;
+}
+
+.logo-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+header p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    background: #0c3265;
+    padding: 13px 8px;
+    gap: 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+nav::-webkit-scrollbar {
+    display: none;
+}
+
+nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    background: #55a9e8;
+    color: #08294f;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 55px 7%;
+    scroll-margin-top: 15px;
+}
+
+.section-title {
+    text-align: center;
+    color: #124b85;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #52789f;
+    margin: 0 auto 30px;
+    max-width: 700px;
+}
+
+.content-box {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.content-box p {
+    margin-bottom: 15px;
+}
+
+/* BUTTONS */
+.main-button {
+    display: inline-block;
+    background: #124b85;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    margin: 8px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: #55a9e8;
+    transform: translateY(-3px);
+}
+
+/* EVENT CATEGORIES */
+.event-category {
+    margin-top: 40px;
+}
+
+.category-title {
+    color: #15518b;
+    border-left: 5px solid #55a9e8;
+    padding-left: 12px;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.event-grid,
+.competition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+/* EVENT CARDS */
+.event-card,
+.competition-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px rgba(16, 61, 110, .12);
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    border: none;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+}
+
+.event-card:hover,
+.competition-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 22px rgba(16, 61, 110, .2);
+}
+
+.event-card:focus-visible,
+.competition-card:focus-visible {
+    outline: 3px solid #55a9e8;
+    outline-offset: 4px;
+}
+
+.event-card img,
+.competition-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 17px;
+}
+
+.card-info h3 {
+    color: #124b85;
+    margin-bottom: 7px;
+    font-size: 18px;
+}
+
+.card-info p {
+    color: #55718e;
+    font-size: 13px;
+}
+
+/* COMPETITION CARDS */
+.competition-card {
+    border: 1px solid #c5e2fa;
+}
+
+.competition-card .card-info {
+    background: linear-gradient(135deg, #ffffff, #e7f4ff);
+}
+
+/* CLEAN CLASSROOM */
+.clean-gallery,
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.clean-gallery img,
+.photo-gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 14px rgba(16, 61, 110, .13);
+}
+
+/* UNIFORM */
+.uniform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.uniform-item {
+    background: white;
+    padding: 13px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(16, 61, 110, .1);
+}
+
+.uniform-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.uniform-item h3 {
+    margin-top: 10px;
+    color: #124b85;
+}
+
+/* DONATION */
+.donation-box {
+    background: linear-gradient(135deg, #d9edff, #f8fcff);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+}
+
+.donation-box p {
+    max-width: 800px;
+    margin: 12px auto;
+}
+
+.donation-box img {
+    width: 100%;
+    max-width: 350px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin: 10px;
+}
+
+/* EVENT POPUP */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(3, 20, 45, .82);
+    padding: 18px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #f5faff;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    animation: popup .25s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-modal {
+    position: sticky;
+    top: 0;
+    float: right;
+    border: none;
+    background: #124b85;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.modal-content h2 {
+    color: #124b85;
+    font-size: 25px;
+    margin: 10px 45px 8px 0;
+}
+
+.modal-caption {
+    color: #55a9e8;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-description {
+    color: #365979;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+.modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.modal-gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #0c3265;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h3 {
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 5px;
+}
+
+/* CORE VALUES INSIDE WHY PAGSCI */
+.why-core-values {
+    margin-top: 45px;
+    padding: 35px 15px;
+    background: #eef7ff;
+    border-radius: 18px;
+}
+
+.why-core-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.why-core-heading h2 {
+    color: #124b85;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.why-core-heading p {
+    color: #52789f;
+    font-size: 14px;
+}
+
+.why-value {
+    max-width: 750px;
+    margin: 15px auto;
+    background: white;
+    border: 1px solid #c5e2fa;
+    border-left: 5px solid #124b85;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(16, 61, 110, .08);
+    transition: .3s ease;
+}
+
+.why-value:hover {
+    border-left-color: #55a9e8;
+    box-shadow: 0 7px 17px rgba(16, 61, 110, .13);
+}
+
+.why-value summary {
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #124b85;
+}
+
+.why-value summary::-webkit-details-marker {
+    display: none;
+}
+
+.why-value summary::after {
+    content: "+";
+    font-size: 25px;
+    color: #55a9e8;
+    font-weight: bold;
+}
+
+.why-value[open] summary::after {
+    content: "−";
+}
+
+.why-value summary:hover {
+    background: #f3f9ff;
+}
+
+.why-value-name {
+    text-align: left;
+}
+
+.why-value-name h3 {
+    color: #124b85;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.why-value-name span {
+    color: #55a9e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.why-value-description {
+    padding: 20px 24px 25px;
+    background: #e7f3ff;
+    border-top: 1px solid #c5e2fa;
+    color: #365979;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: justify;
+    animation: whyReveal .3s ease;
+}
+
+@keyframes whyReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.why-core-ending {
+    margin: 30px auto 0;
+    max-width: 750px;
+    padding: 25px;
+    background: #0c3265;
+    color: white;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.why-core-ending h3 {
+    color: #9bd5ff;
+    font-size: 18px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.why-core-ending p {
+    color: #e1efff;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .logo-container {
+        width: 110px;
+        height: 110px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .event-grid,
+    .competition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .event-card img,
+    .competition-card img {
+        height: 125px;
+    }
+
+    .card-info {
+        padding: 12px;
+    }
+
+    .card-info h3 {
+        font-size: 15px;
+    }
+
+    .card-info p {
+        font-size: 12px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .why-core-values {
+        padding: 25px 12px;
+    }
+
+    .why-value summary {
+        padding: 17px 14px;
+    }
+
+    .why-value-name h3 {
+        font-size: 16px;
+    }
+
+    .why-value-description {
+        padding: 18px;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .why-core-heading h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+    <h3>♪ A LITTLE PAGSCI MUSIC ♪</h3>
+    <audio controls loop>
+        <source src="buhaypagscimusic.mp3" type="audio/mpeg">
+       
+    </audio>
+</div>
+
+<!-- HEADER -->
+<header id="home">
+    <div class="logo-container">
+        <img src="logo.jpeg" alt="PAGSCI Logo">
+    </div>
+
+    <h1>DISCOVER PAGSCI</h1>
+    <p>BLEED BLUE. TRUE AND THROUGH AND THROUGH.</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#why">Why PAGSCI</a>
+    <a href="#events">Events</a>
+    <a href="#uniform">Uniform</a>
+    <a href="#clean">Clean Classroom</a>
+    <a href="#donation">Donation Drive</a>
+    <a href="#admission">Admission</a>
+    <a href="https://www.facebook.com/share/1BwybTobnR/" target="_blank">Facebook</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="content-box">
+        <h2 class="section-title">ABOUT PAGSCI</h2>
+        <p class="section-subtitle">A place where curiosity, creativity, and excellence come together.</p>
+
+        <p>
+            Pagadian City Science High School, also known as PAGSCI,
+            is a learning community that encourages students to explore
+            their interests, develop their abilities, and pursue academic
+            excellence. Through different activities and opportunities,
+            students are encouraged to grow not only as learners but also
+            as responsible members of the community.
+        </p>
+    </div>
+</section>
+
+<!-- WHY PAGSCI -->
+<section id="why" style="background:#dff0ff;">
+
+    <div class="content-box">
+        <h2 class="section-title">WHY PAGSCI?</h2>
+        <p class="section-subtitle">
+            More than just a school, it is a community full of opportunities.
+        </p>
+
+        <p>
+            PAGSCI provides students with opportunities to discover
+            their potential through academics, research, leadership,
+            competitions, and extracurricular activities. It brings
+            together learners who are eager to learn, collaborate,
+            and make meaningful contributions.
+        </p>
+
+        <p>
+            Every experience becomes part of a journey filled with
+            lessons, friendships, achievements, and unforgettable memories.
+        </p>
+    </div>
+
+    <!-- PAGSCI CORE VALUES -->
+    <div class="why-core-values">
+
+        <div class="why-core-heading">
+            <h2>OUR CORE VALUES</h2>
+            <p>
+                The principles that define our identity,
+                guide our actions, and inspire every PagScian.
+                Tap each value to discover more.
+            </p>
+        </div>
+
+        <!-- SAPIENTIA -->
+        <details class="why-value">
+            <summary>
+                <div class="why-value-name">
+                    <h3>SAPIENTIA</h3>
+                    <span>WISDOM</span>
+                </div>
+            </summary>
+
+            <div class="why-value-description">
+                Sapientia represents the pursuit of wisdom
+                through knowledge, curiosity, and continuous
+                learning. At PAGSCI, education goes beyond
+                textbooks and classroom discussions. Students
+                are encouraged to explore ideas, ask meaningful
+                questions, think critically, and discover
+                new possibilities.
+
+                Through a strong foundation in science,
+                technology, and education, PAGSCI nurtures
+                individuals who understand the importance
+                of applying their knowledge to real-life
+                situations. The school promotes intellectual
+                curiosity and encourages learners to become
+                open-minded, thoughtful, and responsible
+                individuals.
+
+                More than simply knowing facts, wisdom means
+                understanding how knowledge can be used to
+                solve problems, create opportunities, and
+                contribute positively to the community.
+                Every PagScian is encouraged to become a
+                lifelong learner who uses knowledge as a
+                foundation for a brighter future.
+            </div>
+        </details>
+
+        <!-- EFFICIENTIA -->
+        <details class="why-value">
+            <summary>
+                <div class="why-value-name">
+                    <h3>EFFICIENTIA</h3>
+                    <span>EFFICIENCY</span>
+                </div>
+            </summary>
+
+            <div class="why-value-description">
+                Efficientia embodies the importance of
+                discipline, dedication, responsibility,
+                and purposeful action. At PAGSCI, students
+                are encouraged to recognize their abilities
+                and make the most of every opportunity
+                presented to them.
+
+                Through academic activities, collaborative
+                projects, leadership experiences, and
+                various school programs, learners develop
+                the ability to manage their responsibilities,
+                work effectively with others, and approach
+                challenges with determination. PAGSCI
+                promotes an environment where teamwork,
+                perseverance, and resourcefulness are
+                valued as essential parts of personal
+                and academic development.
+
+                Efficiency is not simply about completing
+                tasks quickly. It is about making thoughtful
+                decisions, using available resources wisely,
+                and maintaining dedication in every
+                responsibility. Through this value, every
+                PagScian is inspired to transform ideas
+                and ambitions into meaningful accomplishments.
+            </div>
+        </details>
+
+        <!-- PRAESTANTIA -->
+        <details class="why-value">
+            <summary>
+                <div class="why-value-name">
+                    <h3>PRAESTANTIA</h3>
+                    <span>EXCELLENCE</span>
+                </div>
+            </summary>
+
+            <div class="why-value-description">
+                Praestantia symbolizes the commitment to
+                excellence, growth, and the continuous
+                pursuit of one's fullest potential. At
+                PAGSCI, students are inspired to go beyond
+                limitations, embrace challenges, and strive
+                for outstanding achievements in academics,
+                leadership, innovation, and service.
+
+                Through research, competitions,
+                extracurricular activities, and meaningful
+                school experiences, PAGSCI provides
+                opportunities for learners to showcase
+                their abilities, discover their strengths,
+                and develop confidence in pursuing their
+                aspirations.
+
+                Excellence is not defined solely by awards,
+                recognition, or accomplishments. It is
+                reflected in the determination to improve,
+                the courage to learn from mistakes, and
+                the willingness to give one's best in
+                every endeavor. Every PagScian is encouraged
+                to carry this value beyond the school
+                community and become an individual who
+                inspires others and makes a positive
+                difference in society.
+            </div>
+        </details>
+
+        <div class="why-core-ending">
+            <h3>MORE THAN A SCHOOL, A COMMUNITY OF EXCELLENCE.</h3>
+            <p>
+                Through wisdom, efficiency, and excellence,
+                PAGSCI continues to inspire learners to
+                discover their potential and make a difference.
+                <br><br>
+                WE BLEED BLUE, TRUE AND THROUGH.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+    <h2 class="section-title">PAGSCI EVENTS & EXPERIENCES</h2>
+    <p class="section-subtitle">
+        Explore the activities, celebrations, and achievements that make
+        every PAGSCI experience memorable. Tap a card to discover more!
+    </p>
+
+    <!-- SPECIAL EVENTS -->
+    <div class="event-category">
+        <h3 class="category-title">SPECIAL EVENTS</h3>
+
+        <div class="event-grid">
+
+            <button type="button" class="event-card"
+            data-title="Boy Scouts of the Philippines (BSP)"
+            data-caption="Leadership, discipline, and service."
+            data-description="The Boy Scouts of the Philippines develops students through activities that promote leadership, responsibility, teamwork, discipline, and service. It gives scouts opportunities to learn important life skills and become more prepared to help their communities."
+            data-images="bsp.jpeg">
+                <img src="bsp.jpeg" alt="BSP">
+                <div class="card-info">
+                    <h3>Boy Scouts (BSP)</h3>
+                    <p>Building leadership, discipline, and teamwork through scouting experiences.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="Girl Scouts of the Philippines (GSP)"
+            data-caption="Confidence, friendship, and leadership."
+            data-description="The Girl Scouts of the Philippines encourages students to become confident, responsible, and helpful individuals. Through scouting activities, members learn teamwork, leadership, community service, and the importance of supporting one another."
+            data-images="gsp.jpeg,gsp1.jpeg">
+                <img src="gsp.jpeg" alt="GSP">
+                <div class="card-info">
+                    <h3>Girl Scouts (GSP)</h3>
+                    <p>Encouraging confidence, independence, friendship, and community involvement.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="STEAM Camp: Astronaut"
+            data-caption="Exploring beyond the ordinary."
+            data-description="The STEAM Camp Astronaut experience gives students an opportunity to explore science, technology, engineering, arts, and mathematics through engaging activities. It encourages curiosity, creativity, collaboration, and scientific exploration."
+            data-images="steam.jpeg">
+                <img src="steam.jpeg" alt="STEAM Camp">
+                <div class="card-info">
+                    <h3>STEAM Camp: Astronaut</h3>
+                    <p>A learning experience filled with exploration, creativity, and scientific discovery.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="Astro Night"
+            data-caption="A night of discovery and wonder."
+            data-description="Astro Night gives students a chance to appreciate astronomy and the wonders of the universe. It encourages learners to become curious about space, celestial objects, and the science behind the world beyond our planet."
+            data-images="astro.jpeg">
+                <img src="astro.jpeg" alt="Astro Night">
+                <div class="card-info">
+                    <h3>Astro Night</h3>
+                    <p>Discovering the wonders of space through an exciting astronomy experience.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="Freshies Day"
+            data-caption="New faces, new beginnings."
+            data-description="Freshies Day welcomes new students into the PAGSCI community. It is an opportunity to meet classmates, become familiar with the school environment, and begin building friendships and memories."
+            data-images="freshies.jpeg">
+                <img src="freshies.jpeg" alt="Freshies Day">
+                <div class="card-info">
+                    <h3>Freshies Day</h3>
+                    <p>Welcoming new students and celebrating the beginning of a new school journey.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="PAGSCI Fun Run"
+            data-caption="Moving together, growing together."
+            data-description="The Fun Run brings students and members of the school community together through an enjoyable physical activity. It promotes participation, cooperation, school spirit, and the importance of staying active."
+            data-images="funrun.jpeg">
+                <img src="funrun.jpeg" alt="Fun Run">
+                <div class="card-info">
+                    <h3>Fun Run</h3>
+                    <p>Promoting participation, school spirit, and an active school community.</p>
+                </div>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- COMPETITIONS -->
+    <div class="event-category">
+        <h3 class="category-title">COMPETITIONS & ACHIEVEMENTS</h3>
+
+        <div class="competition-grid">
+
+            <button type="button" class="competition-card"
+            data-title="National Science Quiz (NSQ)"
+            data-caption="Knowledge, curiosity, and scientific excellence."
+            data-description="The National Science Quiz challenges students to apply their scientific knowledge, critical thinking, and problem-solving abilities. It provides an opportunity for young learners to showcase their understanding of science and develop confidence through academic competition."
+            data-images="nsq.jpeg">
+                <img src="nsq.jpeg" alt="NSQ">
+                <div class="card-info">
+                    <h3>National Science Quiz (NSQ)</h3>
+                    <p>Showcasing scientific knowledge, critical thinking, and academic excellence.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="ASMEPPS"
+            data-caption="Mathematics, problem-solving, and perseverance."
+            data-description="ASMEPPS provides students with an opportunity to demonstrate their mathematical skills and problem-solving abilities. Through preparation and competition, learners strengthen their reasoning, accuracy, confidence, and appreciation for mathematics."
+            data-images="asmepps.jpeg">
+                <img src="asmepps.jpeg" alt="ASMEPPS">
+                <div class="card-info">
+                    <h3>ASMEPPS</h3>
+                    <p>Celebrating mathematical skills, logical reasoning, and perseverance.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="National Schools Press Conference (NSPC)"
+            data-caption="Giving young voices a platform."
+            data-description="The National Schools Press Conference recognizes student journalists and their dedication to responsible journalism. It allows learners to develop their writing, communication, reporting, and critical-thinking skills while sharing meaningful stories."
+            data-images="nspc.jpeg">
+                <img src="nspc.jpeg" alt="NSPC">
+                <div class="card-info">
+                    <h3>National Schools Press Conference</h3>
+                    <p>Recognizing young journalists and their commitment to responsible storytelling.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="International Exchanges"
+            data-caption="Connecting learners beyond borders."
+            data-description="International exchange experiences allow students to connect with learners from different backgrounds and cultures. These opportunities encourage communication, collaboration, cultural understanding, and the sharing of knowledge."
+            data-images="exchanges.jpeg">
+                <img src="exchanges.jpeg" alt="International Exchanges">
+                <div class="card-info">
+                    <h3>International Exchanges</h3>
+                    <p>Building connections and learning through cultural and academic exchanges.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="Regional Festival of Talents (RFOT)"
+            data-caption="Celebrating creativity and talent."
+            data-description="The Regional Festival of Talents gives students a platform to showcase their abilities, creativity, and dedication. It celebrates different talents and encourages learners to express themselves, improve their skills, and represent their school."
+            data-images="rfot.jpeg">
+                <img src="rfot.jpeg" alt="RFOT">
+                <div class="card-info">
+                    <h3>Regional Festival of Talents</h3>
+                    <p>Highlighting creativity, skills, and the talents of young learners.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="International Computer and Information Literacy (ICIA)"
+            data-caption="Technology and digital knowledge."
+            data-description="ICIA highlights the importance of computer and information literacy. It encourages students to develop their digital knowledge, technological skills, and ability to use information thoughtfully and responsibly."
+            data-images="icia.jpeg">
+                <img src="icia.jpeg" alt="ICIA">
+                <div class="card-info">
+                    <h3>ICIA</h3>
+                    <p>Promoting digital literacy, technological knowledge, and responsible information use.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="PAGSCI Journalists"
+            data-caption="Stories that inform and inspire."
+            data-description="PAGSCI student journalists help share stories, document school activities, and keep the community informed. Through writing, photography, and documentation, they capture important moments and give students a voice."
+            data-images="journalist.jpeg">
+                <img src="journalist.jpeg" alt="PAGSCI Journalists">
+                <div class="card-info">
+                    <h3>PAGSCI Journalists</h3>
+                    <p>Documenting school life and sharing stories that matter to the community.</p>
+                </div>
+            </button>
+
+            <button type="button" class="competition-card"
+            data-title="ZPRAA"
+            data-caption="Representing PAGSCI with pride."
+            data-description="ZPRAA provides student-athletes with an opportunity to represent their schools and showcase their dedication, discipline, and teamwork. It celebrates sportsmanship, perseverance, and the value of giving one's best."
+            data-images="zpraa.jpeg">
+                <img src="zpraa.jpeg" alt="ZPRAA">
+                <div class="card-info">
+                    <h3>ZPRAA</h3>
+                    <p>Showcasing athletic dedication, teamwork, and sportsmanship.</p>
+                </div>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- SCHOOL CELEBRATIONS -->
+    <div class="event-category">
+        <h3 class="category-title">SCHOOL CELEBRATIONS</h3>
+
+        <div class="event-grid">
+
+            <button type="button" class="event-card"
+            data-title="Intramurals"
+            data-caption="One school, many teams, one spirit."
+            data-description="Intramurals bring students together through sports, friendly competition, and teamwork. It gives everyone a chance to participate, support their teams, demonstrate sportsmanship, and celebrate school spirit."
+            data-images="intrams.jpeg">
+                <img src="intrams.jpeg" alt="Intramurals">
+                <div class="card-info">
+                    <h3>Intramurals</h3>
+                    <p>Celebrating teamwork, friendly competition, and school spirit.</p>
+                </div>
+            </button>
+
+            <button type="button" class="event-card"
+            data-title="Valentine's Day"
+            data-caption="A celebration of kindness and appreciation."
+            data-description="Valentine's Day at PAGSCI is an opportunity to celebrate friendship, appreciation, and meaningful connections. It brings moments of joy to the school community and reminds everyone to share kindness with one another."
+            data-images="valentines.jpeg">
+                <img src="valentines.jpeg" alt="Valentine's Day">
+                <div class="card-info">
+                    <h3>Valentine's Day</h3>
+                    <p>Sharing appreciation, friendship, and kindness throughout the school.</p>
+                </div>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- UNIFORM -->
+<section id="uniform" style="background:#dff0ff;">
+    <h2 class="section-title">THE PAGSCI UNIFORM</h2>
+    <p class="section-subtitle">
+        A look at the uniforms worn by the PAGSCI community.
+    </p>
+
+    <div class="uniform-grid">
+
+        <div class="uniform-item">
+            <img src="juniorg.jpeg" alt="Junior Girls Uniform">
+            <h3>Junior Girls</h3>
+        </div>
+
+        <div class="uniform-item">
+            <img src="juniorb.jpeg" alt="Junior Boys Uniform">
+            <h3>Junior Boys</h3>
+        </div>
+
+        <div class="uniform-item">
+            <img src="seniorg.jpeg" alt="Senior Girls Uniform">
+            <h3>Senior Girls</h3>
+        </div>
+
+        <div class="uniform-item">
+            <img src="seniorb.jpeg" alt="Senior Boys Uniform">
+            <h3>Senior Boys</h3>
+        </div>
+
+        <div class="uniform-item">
+            <img src="pe.jpeg" alt="PE Uniform">
+            <h3>PE Uniform</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLEAN CLASSROOM -->
+<section id="clean">
+    <h2 class="section-title">CLEAN CLASSROOM</h2>
+    <p class="section-subtitle">
+        A clean environment creates a better place to learn.
+    </p>
+
+    <div class="content-box">
+        <p>
+            Keeping our classrooms clean is a shared responsibility.
+            Through proper waste disposal, organization, and cooperation,
+            students help create a comfortable and welcoming learning
+            environment. Clean classrooms reflect discipline,
+            responsibility, and respect for our school.
+        </p>
+    </div>
+
+    <div class="clean-gallery">
+        <img src="clean1.jpeg" alt="Clean Classroom">
+        <img src="clean2.jpeg" alt="Classroom Cleanliness">
+        <img src="clean3.jpeg" alt="Organized Classroom">
+    </div>
+</section>
+
+<!-- DONATION DRIVE -->
+<section id="donation" style="background:#dff0ff;">
+    <h2 class="section-title">PAGSCI DONATION DRIVE</h2>
+    <p class="section-subtitle">
+        Extending kindness and support beyond our school community.
+    </p>
+
+    <div class="donation-box">
+        <p>
+            The PAGSCI Donation Drive highlights the school's efforts
+            to reach out and extend help to people beyond the school
+            community. Through the generosity, cooperation, and
+            compassion of those involved, this initiative shows that
+            education is not only about learning inside the classroom
+            but also about understanding the needs of others.
+        </p>
+
+        <p>
+            It reflects the value of service and reminds us that even
+            small acts of kindness can make a meaningful difference.
+        </p>
+
+        <img src="donate.jpeg" alt="PAGSCI Donation Drive">
+        <img src="donate1.jpeg" alt="PAGSCI Community Outreach">
+    </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission">
+    <div class="content-box">
+        <h2 class="section-title">BECOME A PAGSCIAN!</h2>
+        <p class="section-subtitle">
+            Take the next step toward a journey of learning,
+            discovery, and new opportunities.
+        </p>
+
+        <p>
+            Be part of a community that values curiosity, excellence,
+            creativity, and collaboration. Discover what it means
+            to be a PAGSCIAN!
+        </p>
+
+        <a class="main-button" href="YOUR_REGISTRATION_LINK_HERE">
+            TAKE ENTRANCE EXAM NOW
+        </a>
+
+        <a class="main-button" href="YOUR_REGISTRATION_LINK_HERE">
+            BE A PAGSCIAN
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>PAGADIAN CITY SCIENCE HIGH SCHOOL</h3>
+    <p>BLEED BLUE. TRUE AND THROUGH AND THROUGH.</p>
+    <p>Made with pride for the PAGSCI community.</p>
+    <p>© 2026 PAGSCI | All Rights Reserved</p>
+</footer>
+
+<!-- EVENT POPUP -->
+<div class="modal" id="eventModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="eventTitle">
+
+        <button type="button" class="close-modal" id="closeModal"
+                aria-label="Close popup">&times;</button>
+
+        <h2 id="eventTitle"></h2>
+        <p class="modal-caption" id="eventCaption"></p>
+        <p class="modal-description" id="eventDescription"></p>
+
+        <div class="modal-gallery" id="eventGallery"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("eventModal");
+    const modalTitle = document.getElementById("eventTitle");
+    const modalCaption = document.getElementById("eventCaption");
+    const modalDescription = document.getElementById("eventDescription");
+    const modalGallery = document.getElementById("eventGallery");
+    const closeButton = document.getElementById("closeModal");
+
+    const cards = document.querySelectorAll(
+        ".event-card, .competition-card"
+    );
+
+    function openEvent(card) {
+        modalTitle.textContent = card.dataset.title || "PAGSCI Event";
+        modalCaption.textContent = card.dataset.caption || "";
+        modalDescription.textContent = card.dataset.description || "";
+
+        modalGallery.innerHTML = "";
+
+        const images = (card.dataset.images || "")
+            .split(",")
+            .map(function (image) {
+                return image.trim();
+            })
+            .filter(Boolean);
+
+        images.forEach(function (imageName) {
+            const img = document.createElement("img");
+            img.src = imageName;
+            img.alt = card.dataset.title || "Event photo";
+
+            img.onerror = function () {
+                this.style.display = "none";
+            };
+
+            modalGallery.appendChild(img);
+        });
+
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+    }
+
+    function closeEvent() {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            openEvent(card);
+        });
+    });
+
+    closeButton.addEventListener("click", closeEvent);
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            closeEvent();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("show")) {
+            closeEvent();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
